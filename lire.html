@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LIRE</title>
+
+<style>
+body{
+    margin:0;
+    padding:20px;
+    background:black;
+    color:white;
+    font-family:Arial, sans-serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    overflow:hidden;
+    box-sizing:border-box;
+}
+
+.container{
+    text-align:center;
+    max-width:800px;
+}
+
+p{
+    font-size:20px;
+    line-height:1.6;
+}
+
+.music-player{
+    position:fixed;
+    bottom:15px;
+    left:50%;
+    transform:translateX(-50%);
+    text-align:center;
+}
+
+.music-player button{
+    padding:10px 15px;
+    margin:5px;
+    background:black;
+    color:white;
+    border:1px solid white;
+    cursor:pointer;
+}
+
+.volume{
+    width:120px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <p>
+        Bonjour frérot se site c’est un ptit site fait par de l’ia car j’ai la flemme
+        et en gros sa va juste use une api que la plupart des searcher on pas
+        et qui peut vous servir a remplie vos fiche.
+        <br><br>
+        Se site vous permettra jamais de trouver les info de n’importe qui,
+        c’est pas sa le but pour sa utiliser des searcher.
+        <br><br>
+        En gros le but c juste de compléter vos rechercher avec des nouvelle breach
+        interessante pour remplir vos ptite fifiche voila voila.
+    </p>
+</div>
+
+<!-- MUSIQUE -->
+<div class="music-player">
+
+    <audio id="music" autoplay loop>
+        <source src="wallahjsp.mp3" type="audio/mpeg">
+    </audio>
+
+    <button onclick="toggleMusic()">
+        Muet / Son
+    </button>
+
+    <br>
+
+    <input 
+        type="range"
+        min="0"
+        max="1"
+        step="0.01"
+        value="1"
+        class="volume"
+        onchange="changeVolume(this.value)"
+    >
+</div>
+
+<script>
+
+const music = document.getElementById("music");
+
+function toggleMusic(){
+    music.muted = !music.muted;
+}
+
+function changeVolume(value){
+    music.volume = value;
+}
+
+</script>
+
+</body>
+</html>
